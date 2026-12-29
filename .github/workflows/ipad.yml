@@ -10,10 +10,10 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Build for physical iPad
@@ -29,7 +29,7 @@ jobs:
           lipo -verify_arch arm64 Payload/SnowView.app/SnowView
           zip -qry SnowView-unsigned.ipa Payload
           shasum -a 256 SnowView-unsigned.ipa
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: SnowView-iPad-unsigned
           path: SnowView-unsigned.ipa

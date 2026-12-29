@@ -10,12 +10,13 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
+      - name: Check out exact revision
+        run: |
+          git clone --no-checkout --filter=blob:none "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git checkout --detach "$GITHUB_SHA"
       - name: Build for physical iPad
         run: |
           set -euo pipefail

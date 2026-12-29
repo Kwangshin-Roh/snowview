@@ -1,0 +1,36 @@
+name: SnowView iPad
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'iPad/Xcode/**'
+      - '.github/workflows/ipad.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build for physical iPad
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -project iPad/Xcode/SnowView.xcodeproj -scheme SnowView \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/SnowView" CODE_SIGNING_ALLOWED=NO build
+          mkdir Payload
+          ditto "$RUNNER_TEMP/SnowView/Build/Products/Release-iphoneos/SnowView.app" Payload/SnowView.app
+          plutil -lint Payload/SnowView.app/Info.plist
+          lipo -verify_arch arm64 Payload/SnowView.app/SnowView
+          zip -qry SnowView-unsigned.ipa Payload
+          shasum -a 256 SnowView-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SnowView-iPad-unsigned
+          path: SnowView-unsigned.ipa
+          if-no-files-found: error

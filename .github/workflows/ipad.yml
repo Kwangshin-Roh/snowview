@@ -27,7 +27,7 @@ jobs:
           mkdir Payload
           ditto "$RUNNER_TEMP/SnowView/Build/Products/Release-iphoneos/SnowView.app" Payload/SnowView.app
           plutil -lint Payload/SnowView.app/Info.plist
-          lipo -verify_arch arm64 Payload/SnowView.app/SnowView
+          lipo Payload/SnowView.app/SnowView -verify_arch arm64
           zip -qry SnowView-unsigned.ipa Payload
           shasum -a 256 SnowView-unsigned.ipa
       - uses: actions/upload-artifact@v6

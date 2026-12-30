@@ -1,0 +1,15 @@
+<!doctype html><html lang=ko><meta charset=utf-8><link rel=icon href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121f;color:#edf6ff;font:14px "Segoe UI","Malgun Gothic";display:flex;flex-direction:column;height:100vh}
+header,section,footer{display:flex;align-items:center;gap:9px}header{padding:14px 18px}strong{font-size:22px;margin-right:12px}b{color:#65dafa}button,select,a{font:inherit;color:inherit;background:#1c3047;border:1px solid #304861;padding:8px 12px;border-radius:8px;cursor:pointer;text-decoration:none}button:hover,a:hover,select:hover{background:#284863}#place{font-weight:bold;color:#85e4ff}label{margin-left:auto;cursor:pointer}input{accent-color:#59dcff}main{flex:1;display:grid;gap:10px;padding:0 14px;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;min-height:0}article{min-width:0;min-height:0;display:flex;flex-direction:column;border:1px solid #24384c;background:#122237;border-radius:12px;overflow:hidden}section{padding:6px 10px}section select{background:#122237;border:none;font-weight:bold;padding:5px;max-width:70%}section button{padding:4px 9px;margin-left:auto}div{flex:1;position:relative;background:#030913;display:grid;place-items:center;color:#a8bcd3;overflow:hidden}video,img,iframe{position:absolute;width:100%;height:100%;object-fit:contain;border:none;cursor:pointer}video.fill,img.fill{object-fit:cover}footer{padding:9px 18px;color:#90a7c1;font-size:12px}time{margin-left:auto}main.single{grid-template-columns:1fr}
+
+
+header{flex-wrap:wrap;gap:7px;padding:12px 14px}header>*{max-width:190px}#region,b{color:#71e7d6}#mode{margin-left:auto}section select{max-width:40%;min-width:0}section{gap:4px}article:last-child:nth-child(odd){grid-column:1/-1}
+div{touch-action:none;user-select:none}img{pointer-events:none}main:not(.single) iframe,.drag iframe{pointer-events:none}
+@media(max-aspect-ratio:1/1){main{grid-template-columns:1fr}section{padding:2px 8px}footer,strong{display:none}}
+@media(max-width:910px){strong{display:none}header>*{padding:6px 7px}}
+</style>
+<header><strong><b>❄</b> SnowView</strong><select id=region aria-label="지역"><option>국내</option><option>해외</option></select><select id=place aria-label="스키장"></select><button id=back>‹ 목록</button><button id=next></button>
+<select id=mode aria-label="데이터 절약" title="자동 모드는 종량제 연결에서 20초 후 정지합니다"><option>자동</option><option>항상 20초</option></select><button id=rotate>세로</button><a id=site target=_blank>공식웹캠 ↗</a></header>
+<main></main><footer>화면을 클릭해 크게 보기　·　마우스 휠로 확대하고 드래그로 이동　·　Esc로 목록 복귀<time>일부 영상은 HTTP로 전송됩니다.</time></footer>
+<script src=hls.js></script><script src=data.js></script><script src=app.js></script>
